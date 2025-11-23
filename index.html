@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO SCANNER | Advanced Security</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="clouds"></div>
+    </div>
+    
+    <!-- Floating Particles -->
+    <div class="particles" id="particles-js"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-brand">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="pulse-effect"></div>
+                    </div>
+                    <div class="logo-text">
+                        <h1 class="brand-name">NEO<span class="accent">SCANNER</span></h1>
+                        <p class="tagline">Advanced Security Intelligence</p>
+                    </div>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="#scanner" class="nav-link active">
+                        <i class="fas fa-crosshairs"></i>
+                        <span>Scanner</span>
+                    </a>
+                    <a href="#bugs" class="nav-link">
+                        <i class="fas fa-bug"></i>
+                        <span>Messenger Bugs</span>
+                    </a>
+                    <a href="#monitor" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Live Monitor</span>
+                    </a>
+                    <a href="#terminal" class="nav-link">
+                        <i class="fas fa-terminal"></i>
+                        <span>Terminal</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="user-panel">
+                <div class="status-indicators">
+                    <div class="status-dot online" data-tooltip="System Online"></div>
+                    <div class="status-dot secure" data-tooltip="Encryption Active"></div>
+                    <div class="status-dot stealth" data-tooltip="Stealth Mode"></div>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <span class="username">anonymous</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Quick Stats -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-value" id="activeBugs">0</h3>
+                        <p class="stat-label">Active Bugs</p>
+                    </div>
+                    <div class="stat-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-value" id="vulnerabilities">0</h3>
+                        <p class="stat-label">Vulnerabilities</p>
+                    </div>
+                    <div class="stat-trend down">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>8%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-value" id="dataCollected">0MB</h3>
+                        <p class="stat-label">Data Collected</p>
+                    </div>
+                    <div class="stat-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>23%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-value" id="uptime">00:00:00</h3>
+                        <p class="stat-label">System Uptime</p>
+                    </div>
+                    <div class="stat-trend stable">
+                        <i class="fas fa-minus"></i>
+                        <span>0%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scanner Section -->
+            <section id="scanner" class="section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-crosshairs"></i> Advanced Security Scanner</h2>
+                    <p>Comprehensive vulnerability assessment and penetration testing</p>
+                </div>
+                
+                <div class="scanner-container">
+                    <div class="scanner-panel">
+                        <div class="panel-header">
+                            <h3>Target Configuration</h3>
+                            <div class="scan-status" id="scanStatus">
+                                <span class="status-idle">READY</span>
+                            </div>
+                        </div>
+                        
+                        <div class="config-form">
+                            <div class="input-group">
+                                <label for="targetUrl">
+                                    <i class="fas fa-globe"></i>
+                                    Target URL
+                                </label>
+                                <div class="input-with-action">
+                                    <input type="text" id="targetUrl" placeholder="https://example.com" class="modern-input">
+                                    <button class="input-btn" onclick="quickScan()">
+                                        <i class="fas fa-bolt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="scan-options">
+                                <h4>Scan Options</h4>
+                                <div class="options-grid">
+                                    <label class="option-toggle">
+                                        <input type="checkbox" id="deepScan" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="option-text">Deep Scan</span>
+                                    </label>
+                                    <label class="option-toggle">
+                                        <input type="checkbox" id="stealthMode" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="option-text">Stealth Mode</span>
+                                    </label>
+                                    <label class="option-toggle">
+                                        <input type="checkbox" id="aggressive">
+                                        <span class="toggle-slider"></span>
+                                        <span class="option-text">Aggressive</span>
+                                    </label>
+                                    <label class="option-toggle">
+                                        <input type="checkbox" id="bruteForce">
+                                        <span class="toggle-slider"></span>
+                                        <span class="option-text">Brute Force</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button class="btn btn-primary btn-lg" onclick="startAdvancedScan()">
+                                    <i class="fas fa-satellite-dish"></i>
+                                    Start Advanced Scan
+                                </button>
+                                <button class="btn btn-secondary" onclick="stopScan()">
+                                    <i class="fas fa-stop"></i>
+                                    Stop Scan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-panel">
+                        <div class="panel-header">
+                            <h3>Scan Results</h3>
+                            <div class="result-summary">
+                                <span class="severity critical" data-count="0">Critical</span>
+                                <span class="severity high" data-count="0">High</span>
+                                <span class="severity medium" data-count="0">Medium</span>
+                                <span class="severity low" data-count="0">Low</span>
+                            </div>
+                        </div>
+                        
+                        <div class="results-container" id="resultsContainer">
+                            <div class="empty-state">
+                                <i class="fas fa-search"></i>
+                                <h4>No Scan Results</h4>
+                                <p>Start a security scan to discover vulnerabilities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messenger Bugs Section -->
+            <section id="bugs" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-mobile-alt"></i> Messenger Intelligence</h2>
+                    <p>Advanced monitoring and data collection from messaging platforms</p>
+                </div>
+                
+                <div class="messenger-grid">
+                    <!-- WhatsApp Bug -->
+                    <div class="messenger-card">
+                        <div class="messenger-header">
+                            <div class="platform-icon whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="platform-info">
+                                <h3>WhatsApp</h3>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                            <button class="btn-icon" onclick="toggleBugDetails('whatsapp')">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="bug-config" id="whatsappConfig">
+                            <div class="input-group">
+                                <label>Target Number</label>
+                                <input type="text" id="waNumber" placeholder="+62xxxxxxxx" class="modern-input">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Monitoring Type</label>
+                                <select id="waBugType" class="modern-select">
+                                    <option value="messages">Message Monitoring</option>
+                                    <option value="location">Location Tracking</option>
+                                    <option value="calls">Call Recording</option>
+                                    <option value="status">Status Updates</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-danger" onclick="generateWABug()">
+                                <i class="fas fa-bug"></i>
+                                Deploy WhatsApp Bug
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Telegram Bug -->
+                    <div class="messenger-card">
+                        <div class="messenger-header">
+                            <div class="platform-icon telegram">
+                                <i class="fab fa-telegram"></i>
+                            </div>
+                            <div class="platform-info">
+                                <h3>Telegram</h3>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                            <button class="btn-icon" onclick="toggleBugDetails('telegram')">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="bug-config" id="telegramConfig">
+                            <div class="input-group">
+                                <label>Target Username</label>
+                                <input type="text" id="tgUsername" placeholder="@username" class="modern-input">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Monitoring Type</label>
+                                <select id="tgBugType" class="modern-select">
+                                    <option value="chats">Chat Monitoring</option>
+                                    <option value="channels">Channel Spy</option>
+                                    <option value="files">File Interception</option>
+                                    <option value="calls">Voice Call Bug</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-danger" onclick="generateTGBug()">
+                                <i class="fas fa-bug"></i>
+                                Deploy Telegram Bug
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Instagram Bug -->
+                    <div class="messenger-card">
+                        <div class="messenger-header">
+                            <div class="platform-icon instagram">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="platform-info">
+                                <h3>Instagram</h3>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                            <button class="btn-icon" onclick="toggleBugDetails('instagram')">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="bug-config" id="instagramConfig">
+                            <div class="input-group">
+                                <label>Target Username</label>
+                                <input type="text" id="igUsername" placeholder="@username" class="modern-input">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Monitoring Type</label>
+                                <select id="igBugType" class="modern-select">
+                                    <option value="dm">DM Monitoring</option>
+                                    <option value="stories">Story Viewer</option>
+                                    <option value="activity">Activity Tracker</option>
+                                    <option value="location">Location Spy</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-danger" onclick="generateIGBug()">
+                                <i class="fas fa-bug"></i>
+                                Deploy Instagram Bug
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Monitor Section -->
+            <section id="monitor" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Live Intelligence Monitor</h2>
+                    <p>Real-time data collection and threat analysis</p>
+                </div>
+                
+                <div class="monitor-dashboard">
+                    <div class="monitor-panel">
+                        <div class="panel-header">
+                            <h3>Active Connections</h3>
+                            <div class="live-indicator">
+                                <span class="pulse-dot"></span>
+                                LIVE
+                            </div>
+                        </div>
+                        <div class="connections-list" id="connectionsList">
+                            <div class="connection-item">
+                                <div class="connection-info">
+                                    <div class="connection-icon">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                    <div class="connection-details">
+                                        <span class="connection-name">WhatsApp Bug #1</span>
+                                        <span class="connection-status active">Active</span>
+                                    </div>
+                                </div>
+                                <div class="connection-stats">
+                                    <span class="stat">127 Msgs</span>
+                                    <span class="stat">3 Locations</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="metrics-panel">
+                        <div class="metric-chart">
+                            <h4>Data Flow</h4>
+                            <div class="chart-container">
+                                <canvas id="dataFlowChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="metric-stats">
+                            <div class="metric">
+                                <span class="metric-value" id="threatLevel">LOW</span>
+                                <span class="metric-label">Threat Level</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value" id="encryption">AES-256</span>
+                                <span class="metric-label">Encryption</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Terminal Section -->
+            <section id="terminal" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-terminal"></i> System Terminal</h2>
+                    <p>Advanced command interface for system control</p>
+                </div>
+                
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <div class="terminal-tabs">
+                            <button class="tab-btn active">System</button>
+                            <button class="tab-btn">Logs</button>
+                            <button class="tab-btn">Debug</button>
+                        </div>
+                        <div class="terminal-actions">
+                            <button class="btn-icon" onclick="clearTerminal()">
+                                <i class="fas fa-eraser"></i>
+                            </button>
+                            <button class="btn-icon" onclick="runDiagnostic()">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-body">
+                        <div class="terminal-output" id="terminalOutput">
+                            <div class="terminal-line">
+                                <span class="prompt">neo@scanner:~$</span>
+                                <span class="command">system.init --start</span>
+                            </div>
+                            <div class="terminal-line output">
+                                > NEO SCANNER v3.0 initialized
+                            </div>
+                            <div class="terminal-line output">
+                                > Security protocols: ACTIVE
+                            </div>
+                            <div class="terminal-line output">
+                                > Stealth mode: ENABLED
+                            </div>
+                            <div class="terminal-line output">
+                                > Ready for commands
+                            </div>
+                        </div>
+                        
+                        <div class="terminal-input">
+                            <span class="prompt">neo@scanner:~$</span>
+                            <input type="text" id="terminalInput" placeholder="Type command..." autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
